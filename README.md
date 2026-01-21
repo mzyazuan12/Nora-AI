@@ -1,4 +1,4 @@
-# Nora (Nexus AI)
+# Nora AI
 
 Nora is an advanced AI coding assistant for VS Code, designed to combine the best techniques from industry-leading tools like Cursor and Claude Code. It acts as a powerful pair programmer that can help you write, debug, and refactor code directly within your editor.
 
