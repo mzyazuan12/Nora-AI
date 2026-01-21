@@ -1,0 +1,7 @@
+node_modules
+out
+system-prompts-and-models-of-ai-tools
+src/components
+src/components copy
+src/prompts
+.DS_Store

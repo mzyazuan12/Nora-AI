@@ -1,0 +1,130 @@
+{
+  "name": "nexus-ai",
+  "displayName": "Nora",
+  "description": "AI coding assistant combining best techniques from Cursor, Claude Code, and more",
+  "version": "0.0.1",
+  "publisher": "nexus-ai",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:nexusAI.chat",
+    "onCommand:nexusAI.setApiKey"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "nexusAI.setApiKey",
+        "title": "Nora: Set OpenRouter API Key"
+      },
+      {
+        "command": "nexusAI.openBrowser",
+        "title": "Nora: Open In-Editor Browser"
+      },
+      {
+        "command": "nexusAI.newNextApp",
+        "title": "Nora: Create Next.js (TS) App"
+      },
+      {
+        "command": "nexusAI.clearChat",
+        "title": "Nora: Clear Chat History"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "nexusAI",
+          "title": "Nora",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "nexusAI": [
+        {
+          "id": "nexusAI.chat",
+          "name": "Agent",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Nora",
+      "properties": {
+        "nexusAI.model": {
+          "type": "string",
+          "default": "xiaomi/mimo-v2-flash:free",
+          "description": "OpenRouter model to use for code generation",
+          "enum": [
+            "xiaomi/mimo-v2-flash:free",
+            "anthropic/claude-sonnet-4-20250514",
+            "anthropic/claude-3.5-sonnet",
+            "openai/gpt-4.1",
+            "openai/gpt-4o",
+            "google/gemini-2.0-flash-001"
+          ]
+        },
+        "nexusAI.autoApproveReadOnly": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically approve read-only tool calls (list_dir, read_file, search)"
+        },
+        "nexusAI.mode": {
+          "type": "string",
+          "default": "agent",
+          "enum": [
+            "ask",
+            "agent"
+          ],
+          "enumDescriptions": [
+            "Ask Mode: Provides suggestions only, does not execute tools",
+            "Agent Mode: Executes tools autonomously"
+          ],
+          "description": "Operating mode - Ask for suggestions or Agent for autonomous execution"
+        },
+        "nexusAI.customSystemPrompt": {
+          "type": "string",
+          "default": "",
+          "description": "Custom instructions to add to the system prompt"
+        },
+        "nexusAI.forbiddenCommands": {
+          "type": "array",
+          "default": [
+            "rm -rf /",
+            "rm -rf ~",
+            "sudo rm -rf",
+            ":(){:|:&};:",
+            "mkfs",
+            "dd if="
+          ],
+          "description": "List of forbidden terminal commands that will be blocked"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.2"
+  },
+  "dependencies": {
+    "openai": "^4.20.0"
+  }
+}
